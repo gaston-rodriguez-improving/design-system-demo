@@ -9,7 +9,13 @@ import React from "react";
 import { tokens } from "../theme/tokens";
 
 export type TableColumn<T> = {
-  header?: string;
+  header?: React.ReactNode;
+  /** Classes for the header cell (e.g. responsive widths). */
+  headerClassName?: string;
+  /** Classes for every body cell of this column. */
+  cellClassName?: string;
+  /** Single line, truncated with an ellipsis (use with `fixed`). */
+  ellipsis?: boolean;
   accesor: (row: T, index: number, arr: T[]) => React.ReactNode;
   align?: "LEFT" | "CENTER" | "RIGHT";
   width?: string;
@@ -28,6 +34,11 @@ export interface TableProps<T> {
   dark?: boolean;
   onRowClick?: (row: T) => void;
   clickable?: boolean | ((row: T) => boolean);
+  /** `table-layout: fixed`: column widths are honoured and long cells truncate. */
+  fixed?: boolean;
+  /** Extra attributes for a body row, e.g. `data-testid`. */
+  rowProps?: (row: T, index: number) => Record<string, unknown>;
+  rowClassName?: (row: T, index: number) => string | undefined;
 }
 
 const align = { LEFT: "left", CENTER: "center", RIGHT: "right" } as const;
@@ -41,6 +52,9 @@ export function Table<T>({
   dark,
   onRowClick,
   clickable,
+  fixed,
+  rowProps,
+  rowClassName,
 }: TableProps<T>) {
   const hasHeaders = columns.some((c) => c.header);
   const isClickable = (row: T) =>
@@ -49,7 +63,7 @@ export function Table<T>({
   const { color, surface } = tokens;
 
   return (
-    <MuiTable className={className} sx={{ width: "100%", borderCollapse: "collapse" }}>
+    <MuiTable className={className} sx={{ width: "100%", borderCollapse: "collapse", tableLayout: fixed ? "fixed" : undefined }}>
       {hasHeaders && (
         <TableHead sx={{ bgcolor: dark ? undefined : surface.tableHeaderBg }}>
           <TableRow
@@ -58,6 +72,7 @@ export function Table<T>({
             {columns.map((col, i) => (
               <TableCell
                 key={i}
+                className={col.headerClassName}
                 component="th"
                 scope="col"
                 align={col.align ? align[col.align] : "left"}
@@ -96,6 +111,8 @@ export function Table<T>({
             <TableRow
               key={index}
               hover={rowClickable}
+              className={rowClassName?.(row, index)}
+              {...rowProps?.(row, index)}
               tabIndex={rowClickable ? 0 : undefined}
               role={rowClickable ? "button" : undefined}
               onClick={() => rowClickable && onRowClick?.(row)}
@@ -117,12 +134,14 @@ export function Table<T>({
               {columns.map((col, c) => (
                 <TableCell
                   key={c}
+                  className={col.cellClassName}
                   align={col.align ? align[col.align] : "left"}
                   sx={{
                     border: 0,
                     color: color.darkNavy,
                     fontSize: { xs: 14, sm: 20 },
                     fontWeight: col.bold ? 700 : undefined,
+                    ...(col.ellipsis ? { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } : {}),
                     ...(dark
                       ? { px: { xs: "8px", sm: "16px" }, py: "12px" }
                       : { px: "12px", py: "6px" }),

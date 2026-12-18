@@ -4,8 +4,11 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import React from "react";
 import { tokens } from "../theme/tokens";
+import type { PassThrough } from "./common";
 
-export interface CardProps {
+export interface CardProps extends Omit<PassThrough, "title"> {
+  /** Classes for the title bar. */
+  titleClassName?: string;
   className?: string;
   /** Renders the green title bar when set. */
   title?: React.ReactNode;
@@ -17,13 +20,16 @@ export function Card({
   className,
   title,
   gridArea,
+  titleClassName,
   children,
+  ...rest
 }: React.PropsWithChildren<CardProps>) {
   return (
     <Paper
       component="section"
       className={className}
       elevation={0}
+      {...rest}
       sx={{
         display: "flex",
         flexDirection: "column",
@@ -37,6 +43,7 @@ export function Card({
     >
       {title && (
         <Box
+          className={titleClassName}
           sx={{
             position: "relative",
             display: "flex",

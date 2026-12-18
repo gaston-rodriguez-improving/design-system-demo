@@ -3,8 +3,9 @@
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import React from "react";
+import type { PassThrough } from "./common";
 
-export interface ButtonIconProps {
+export interface ButtonIconProps extends PassThrough {
   className?: string;
   /** Without `onClick` the component is a plain, non-interactive icon holder. */
   onClick?: () => void;
@@ -17,6 +18,7 @@ export function ButtonIcon({
   onClick,
   big,
   children,
+  ...rest
 }: React.PropsWithChildren<ButtonIconProps>) {
   const size = big ? 60 : 40;
   const sx = {
@@ -41,7 +43,7 @@ export function ButtonIcon({
 
   if (!onClick) {
     return (
-      <Box className={className} sx={sx} {...shareAttrs}>
+      <Box className={className} sx={sx} {...shareAttrs} {...rest}>
         {children}
       </Box>
     );
@@ -57,6 +59,7 @@ export function ButtonIcon({
         onClick();
       }}
       {...shareAttrs}
+      {...rest}
     >
       {children}
     </IconButton>

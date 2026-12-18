@@ -8,30 +8,369 @@
     "Colors, radii and shadows come from tokens. Gameplay semantic colors never change."
   ],
   "tokens": {
-    "color": { "brandBlue": "#005596", "brandLightBlue": "#4597D3", "brandGreen": "#5BC2A7", "accentYellow": "#FFCA30", "accentCta": "#F5BB41", "darkNavy": "#00192C", "neutralGray": "#A7A8A9", "danger": "#E02045", "toggleOff": "#CD5367" },
-    "semantic": { "correct": "#309E3A", "winner": "#0093DD", "wrong": "#F9AA51" },
-    "radius": { "card": 8, "input": 8, "button": 8 },
-    "breakpoints": { "sm": 640, "md": 768, "lg": 1024, "xl": 1280 }
+    "color": {
+      "brandBlue": "#005596",
+      "brandLightBlue": "#4597D3",
+      "brandGreen": "#5BC2A7",
+      "accentYellow": "#FFCA30",
+      "accentCta": "#F5BB41",
+      "darkNavy": "#00192C",
+      "neutralGray": "#A7A8A9",
+      "danger": "#E02045",
+      "toggleOff": "#CD5367"
+    },
+    "semantic": {
+      "correct": "#309E3A",
+      "winner": "#0093DD",
+      "wrong": "#F9AA51"
+    },
+    "radius": {
+      "card": 8,
+      "input": 8,
+      "button": 8
+    },
+    "breakpoints": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280
+    }
   },
   "components": [
-    { "name": "Button", "category": "action", "description": "Yellow primary button; also link button with href.", "props": { "href": "string?", "onClick": "(e) => void?", "disabled": "boolean?", "variant": "primary|secondary|transparent|outline|danger?", "invert": "boolean?", "className": "string?" } },
-    { "name": "ButtonIcon", "category": "action", "description": "Round icon holder; clickable when onClick is set.", "props": { "onClick": "() => void?", "big": "boolean?", "className": "string?" } },
-    { "name": "Toggle", "category": "input", "description": "On/off switch.", "props": { "value": "boolean?", "onChange": "(boolean) => void?", "disabled": "boolean?", "ariaLabel": "string?", "id": "string?" } },
-    { "name": "FormInput", "category": "input", "description": "Labelled text, number or boolean (toggle) field with legend and error.", "props": { "type": "string|number|boolean", "value": "string|number|boolean?", "onChange": "(value) => void?", "label": "string?", "legend": "ReactNode?", "inline": "boolean?", "error": "string?", "placeholder": "string? (string type)", "inputType": "string? (string type)" } },
-    { "name": "Form", "category": "form-layout", "description": "Flex-wrap form root.", "props": { "className": "string?" } },
-    { "name": "FormSection", "category": "form-layout", "description": "Half-width column on lg+.", "props": { "className": "string?" } },
-    { "name": "FormSectionTitle", "category": "form-layout", "description": "Tinted section heading bar.", "props": { "className": "string?" } },
-    { "name": "FormSectionContent", "category": "form-layout", "description": "Padded section body.", "props": { "className": "string?" } },
-    { "name": "FormFooter", "category": "form-layout", "description": "Right aligned action row.", "props": { "className": "string?" } },
-    { "name": "FormError", "category": "form-layout", "description": "Form-level error text.", "props": { "className": "string?" } },
-    { "name": "Card", "category": "container", "description": "White surface with optional green title bar.", "props": { "title": "ReactNode?", "gridArea": "string?", "className": "string?" } },
-    { "name": "CardContent", "category": "container", "description": "Card body column.", "props": { "className": "string?" } },
-    { "name": "CardFooter", "category": "container", "description": "Centered card footer.", "props": { "className": "string?" } },
-    { "name": "Container", "category": "layout", "description": "Centered page section.", "props": { "direction": "COL|ROW?", "full": "boolean?", "narrow": "boolean?", "noPadding": "boolean?", "className": "string?" } },
-    { "name": "Collapsable", "category": "container", "description": "Accordion row, lazy children.", "props": { "title": "string", "className": "string?" } },
-    { "name": "CollapsableContainer", "category": "container", "description": "Wrapper for a group of Collapsable.", "props": {} },
-    { "name": "Table", "category": "data", "description": "Generic data table.", "props": { "columns": "{header?, accesor, align?, width?, bold?, hideInMobile?}[]", "data": "T[]", "stripped": "boolean?", "dark": "boolean?", "clickable": "boolean | (row) => boolean?", "onRowClick": "(row) => void?", "className": "string?" } },
-    { "name": "Warning", "category": "feedback", "description": "Grey info banner with icon.", "props": { "iconClassName": "string?", "className": "string?" } },
-    { "name": "Modal", "category": "overlay", "description": "Always-open dialog with navy title bar.", "props": { "title": "string", "onClose": "() => void?", "className": "string? (body)", "headerClassName": "string?" } }
+    {
+      "name": "Button",
+      "category": "action",
+      "description": "Yellow primary button; link button with href; small toolbar size.",
+      "props": {
+        "href": "string?",
+        "onClick": "(e) => void?",
+        "disabled": "boolean?",
+        "variant": "primary|secondary|transparent|outline|danger|light?",
+        "invert": "boolean?",
+        "className": "string?",
+        "size": "medium|small?",
+        "type": "button|submit|reset?",
+        "data-*/aria-*": "forwarded"
+      }
+    },
+    {
+      "name": "ButtonIcon",
+      "category": "action",
+      "description": "Round icon holder; clickable when onClick is set.",
+      "props": {
+        "onClick": "() => void?",
+        "big": "boolean?",
+        "className": "string?"
+      }
+    },
+    {
+      "name": "Toggle",
+      "category": "input",
+      "description": "On/off switch.",
+      "props": {
+        "value": "boolean?",
+        "onChange": "(boolean) => void?",
+        "disabled": "boolean?",
+        "ariaLabel": "string?",
+        "id": "string?"
+      }
+    },
+    {
+      "name": "FormInput",
+      "category": "input",
+      "description": "Labelled text, number or boolean (toggle) field with legend and error.",
+      "props": {
+        "type": "string|number|boolean",
+        "value": "string|number|boolean?",
+        "onChange": "(value) => void?",
+        "label": "string?",
+        "legend": "ReactNode?",
+        "inline": "boolean?",
+        "error": "string?",
+        "placeholder": "string? (string type)",
+        "inputType": "string? (string type)"
+      }
+    },
+    {
+      "name": "Form",
+      "category": "form-layout",
+      "description": "Flex-wrap form root.",
+      "props": {
+        "className": "string?"
+      }
+    },
+    {
+      "name": "FormSection",
+      "category": "form-layout",
+      "description": "Half-width column on lg+.",
+      "props": {
+        "className": "string?"
+      }
+    },
+    {
+      "name": "FormSectionTitle",
+      "category": "form-layout",
+      "description": "Tinted section heading bar.",
+      "props": {
+        "className": "string?"
+      }
+    },
+    {
+      "name": "FormSectionContent",
+      "category": "form-layout",
+      "description": "Padded section body.",
+      "props": {
+        "className": "string?"
+      }
+    },
+    {
+      "name": "FormFooter",
+      "category": "form-layout",
+      "description": "Right aligned action row.",
+      "props": {
+        "className": "string?"
+      }
+    },
+    {
+      "name": "FormError",
+      "category": "form-layout",
+      "description": "Form-level error text.",
+      "props": {
+        "className": "string?"
+      }
+    },
+    {
+      "name": "Card",
+      "category": "container",
+      "description": "White surface with optional green title bar.",
+      "props": {
+        "title": "ReactNode?",
+        "gridArea": "string?",
+        "className": "string?"
+      }
+    },
+    {
+      "name": "CardContent",
+      "category": "container",
+      "description": "Card body column.",
+      "props": {
+        "className": "string?"
+      }
+    },
+    {
+      "name": "CardFooter",
+      "category": "container",
+      "description": "Centered card footer.",
+      "props": {
+        "className": "string?"
+      }
+    },
+    {
+      "name": "Container",
+      "category": "layout",
+      "description": "Centered page section.",
+      "props": {
+        "direction": "COL|ROW?",
+        "full": "boolean?",
+        "narrow": "boolean?",
+        "noPadding": "boolean?",
+        "className": "string?"
+      }
+    },
+    {
+      "name": "Collapsable",
+      "category": "container",
+      "description": "Accordion row, lazy children.",
+      "props": {
+        "title": "string",
+        "className": "string?"
+      }
+    },
+    {
+      "name": "CollapsableContainer",
+      "category": "container",
+      "description": "Wrapper for a group of Collapsable.",
+      "props": {}
+    },
+    {
+      "name": "Table",
+      "category": "data",
+      "description": "Generic data table.",
+      "props": {
+        "columns": "{header?:ReactNode, accesor, align?, width?, bold?, hideInMobile?, ellipsis?, headerClassName?, cellClassName?}[]",
+        "data": "T[]",
+        "stripped": "boolean?",
+        "dark": "boolean?",
+        "clickable": "boolean | (row) => boolean?",
+        "onRowClick": "(row) => void?",
+        "className": "string?",
+        "fixed": "boolean?",
+        "rowProps": "(row,index) => attrs?",
+        "rowClassName": "(row,index) => string?"
+      }
+    },
+    {
+      "name": "Warning",
+      "category": "feedback",
+      "description": "Grey info banner with icon.",
+      "props": {
+        "iconClassName": "string?",
+        "className": "string?"
+      }
+    },
+    {
+      "name": "Modal",
+      "category": "overlay",
+      "description": "Always-open dialog with navy title bar.",
+      "props": {
+        "title": "string",
+        "onClose": "() => void?",
+        "className": "string? (body)",
+        "headerClassName": "string?"
+      }
+    },
+    {
+      "name": "PlainButton",
+      "category": "action",
+      "description": "Unstyled accessible button/link wrapper for icons, avatars, text.",
+      "props": {
+        "onClick": "(e) => void?",
+        "href": "string?",
+        "ariaLabel": "string?",
+        "className": "string?"
+      }
+    },
+    {
+      "name": "SegmentedControl",
+      "category": "input",
+      "description": "Pill group, one option selected.",
+      "props": {
+        "options": "{value,label}[]",
+        "value": "string",
+        "onChange": "(value) => void"
+      }
+    },
+    {
+      "name": "SocialButton",
+      "category": "action",
+      "description": "White provider sign-in button.",
+      "props": {
+        "icon": "ReactNode",
+        "size": "large|small?",
+        "onClick": "() => void?"
+      }
+    },
+    {
+      "name": "TextInput",
+      "category": "input",
+      "description": "Standalone single-line text field; native input props forwarded.",
+      "props": {
+        "value": "string?",
+        "onChange": "(e) => void?",
+        "placeholder": "string?",
+        "type": "string?",
+        "invalid": "boolean?",
+        "className": "string? (wrapper)"
+      }
+    },
+    {
+      "name": "ScoreInput",
+      "category": "input",
+      "description": "Small centered numeric box for match scores.",
+      "props": {
+        "value": "number|string?",
+        "defaultValue": "number|string?",
+        "onChange": "(e) => void?",
+        "onBlur": "(e) => void?",
+        "min": "number?",
+        "max": "number?",
+        "disabled": "boolean?",
+        "tabIndex": "number?",
+        "className": "string?"
+      }
+    },
+    {
+      "name": "Select",
+      "category": "input",
+      "description": "Compact dropdown with node labels.",
+      "props": {
+        "value": "string",
+        "onChange": "(value) => void",
+        "options": "{value,label:ReactNode}[]"
+      }
+    },
+    {
+      "name": "Avatar",
+      "category": "display",
+      "description": "Round user image, optionally editable.",
+      "props": {
+        "src": "string?",
+        "size": "small|medium|large?",
+        "fallbackSrc": "string?",
+        "editable": "boolean?",
+        "editIcon": "ReactNode?",
+        "onFileSelect": "(File) => void?"
+      }
+    },
+    {
+      "name": "PageLayout",
+      "category": "layout",
+      "description": "Full-height gradient page shell.",
+      "props": {
+        "dark": "boolean?",
+        "backgroundImage": "string?",
+        "className": "string?"
+      }
+    },
+    {
+      "name": "PageHeader",
+      "category": "layout",
+      "description": "Translucent top bar.",
+      "props": {
+        "className": "string?"
+      }
+    },
+    {
+      "name": "PageFooter",
+      "category": "layout",
+      "description": "Gradient (or navy) bottom bar.",
+      "props": {
+        "dark": "boolean?",
+        "className": "string?"
+      }
+    },
+    {
+      "name": "WelcomeBar",
+      "category": "layout",
+      "description": "Top greeting bar: logo, title, subtitle, actions.",
+      "props": {
+        "logo": "ReactNode?",
+        "title": "ReactNode",
+        "subtitle": "ReactNode?"
+      }
+    },
+    {
+      "name": "SectionHeader",
+      "category": "layout",
+      "description": "Title bar with right-hand actions.",
+      "props": {
+        "title": "ReactNode?",
+        "variant": "PRIMARY|SECONDARY?",
+        "sticky": "boolean?",
+        "gridArea": "string?",
+        "noMarginTop": "boolean?",
+        "noMarginBottom": "boolean?"
+      }
+    },
+    {
+      "name": "FullScreenDialog",
+      "category": "overlay",
+      "description": "Full-viewport blue overlay.",
+      "props": {
+        "open": "boolean?",
+        "onClose": "() => void?",
+        "label": "string"
+      }
+    }
   ]
 }

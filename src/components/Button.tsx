@@ -4,15 +4,19 @@ import MuiButton from "@mui/material/Button";
 import type { SxProps, Theme } from "@mui/material/styles";
 import React from "react";
 import { tokens } from "../theme/tokens";
+import type { PassThrough } from "./common";
 
-export interface ButtonProps {
+export interface ButtonProps extends PassThrough {
+  type?: "button" | "submit" | "reset";
+  /** `small` is a compact 13px button, used for toolbar actions. */
+  size?: "medium" | "small";
   /** Renders a link. Uses the theme's `linkComponent` (e.g. next/link) when set. */
   href?: string;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   className?: string;
   disabled?: boolean;
   /** Default (undefined) looks like `primary`. */
-  variant?: "primary" | "secondary" | "transparent" | "outline" | "danger";
+  variant?: "primary" | "secondary" | "transparent" | "outline" | "danger" | "light";
   /** Transparent background with a coloured outline, for dark surfaces. */
   invert?: boolean;
 }
@@ -42,6 +46,8 @@ function look(variant: ButtonProps["variant"], invert?: boolean): Look {
       return { bg: color.danger, color: color.darkNavy, border: color.danger };
     case "transparent":
       return { bg: "transparent", color: color.white, border: color.white, hoverBg: "rgba(255,255,255,0.15)" };
+    case "light":
+      return { bg: color.white, color: color.darkNavy, border: color.darkNavy, borderWidth: 1.5, hoverBg: "#F1F3F5" };
     case "outline":
       return { bg: color.white, color: color.brandLightBlue, border: color.brandLightBlue, borderWidth: 1.5 };
     default:
@@ -58,25 +64,31 @@ export function Button({
   disabled,
   variant,
   invert,
+  size,
+  type,
   children,
+  ...rest
 }: React.PropsWithChildren<ButtonProps>) {
+  const small = size === "small";
   const l = look(variant, invert);
+  if (small && invert && !variant) l.border = "rgba(255,255,255,0.4)";
   const painted = { bgcolor: l.bg, color: l.color, borderColor: l.border };
 
   const sx: SxProps<Theme> = {
     display: "inline-flex",
     alignItems: "center",
-    gap: "10px",
+    gap: small ? "6px" : "10px",
     width: "max-content",
-    height: "100%",
-    px: "20px",
-    py: "10px",
+    height: small ? "auto" : "100%",
+    px: small ? "12px" : "20px",
+    py: small ? "5px" : "10px",
     minWidth: 0,
     textAlign: "center",
-    fontSize: 20,
-    lineHeight: "28px",
-    fontWeight: 700,
-    borderRadius: `${tokens.radius.button}px`,
+    whiteSpace: small ? "nowrap" : undefined,
+    fontSize: small ? 13 : 20,
+    lineHeight: small ? 1 : "28px",
+    fontWeight: small ? 600 : 700,
+    borderRadius: small ? "6px" : variant === "light" ? "9px" : `${tokens.radius.button}px`,
     borderStyle: "solid",
     borderWidth: l.borderWidth ?? 1,
     userSelect: "none",
@@ -104,7 +116,9 @@ export function Button({
       className={className}
       onClick={onClick}
       disabled={disabled}
+      type={href ? undefined : (type ?? "button")}
       sx={sx}
+      {...rest}
       {...linkProps}
     >
       {children}

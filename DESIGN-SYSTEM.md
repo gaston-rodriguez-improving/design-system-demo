@@ -61,7 +61,15 @@ Machine-readable version: [`components.json`](./components.json).
   Default look is yellow/navy. `invert` = transparent with colored outline for dark backgrounds. With `href` it renders a link (client navigation when `linkComponent` is set).
 - **ButtonIcon** `{ onClick?, big?, className? }` Round 40px (60px `big`) icon holder; interactive only when `onClick` is set.
 
+- **PlainButton** `{ onClick?, href?, ariaLabel?, className? }` Unstyled but accessible button/link wrapper. Use around avatars, icons or text (needs `ariaLabel` when icon-only). Style via `className`.
+- **SegmentedControl** `{ options: {value,label}[], value, onChange }` pill group with one selected option (List / Stats).
+- **SocialButton** `{ icon, size?: "large"|"small", onClick }` white "Sign in with …" provider button.
+- `Button` also takes `size="small"` (13px toolbar button; with `invert` on dark bars), `variant="light"` (white with navy border) and passes `data-*` / `aria-*` / `type` through.
+
 ### Inputs and forms
+- **TextInput** `{ value, onChange, placeholder, type, className, invalid, …native input props }` standalone single-line field. `className` styles the bordered wrapper; `data-testid` and other attributes reach the `<input>`.
+- **ScoreInput** `{ value|defaultValue, onChange, onBlur, min, max, disabled, tabIndex, className }` small centered number box for match scores (no spinner arrows). Size and status colours come from `className`.
+- **Select** `{ value, onChange(value), options: {value, label: ReactNode}[] }` compact dropdown; labels can contain flags etc.
 - **Form** > **FormSection** (half width on `lg`+) > **FormSectionTitle** + **FormSectionContent** > **FormInput**; **FormFooter** for actions; **FormError** for form-level errors.
 - **FormInput** discriminated by `type`:
   - `"string"` `{ value, onChange(string), placeholder?, inputType? }`
@@ -70,20 +78,30 @@ Machine-readable version: [`components.json`](./components.json).
   - common: `label?`, `legend?` (helper text), `inline?` (label and control on one row), `error?` (message, announced with `role="alert"`).
 - **Toggle** `{ value, onChange(boolean), disabled?, ariaLabel?, id? }`
 
+### Page shell
+- **PageLayout** `{ dark?, backgroundImage? }` full-height gradient page (marked `data-page-layout`); **PageHeader** translucent top bar; **PageFooter** `{ dark? }` gradient bottom bar.
+- **WelcomeBar** `{ logo?, title, subtitle?, children? }` top greeting bar with a right-hand actions area.
+- **SectionHeader** `{ title, variant?, sticky?, gridArea?, noMarginTop?, noMarginBottom? }` title bar whose children are the actions on the right.
+- **FullScreenDialog** `{ open?, onClose?, label }` full-viewport blue overlay (mobile menu).
+- **Avatar** `{ src, size?: "small"|"medium"|"large", fallbackSrc?, editable?, editIcon?, onFileSelect?(File) }` round user picture, optionally replaceable.
+
 ### Containers and layout
 - **Card** `{ title?, gridArea?, className? }` white surface, 8px radius, green title bar when `title` is set. Compose with **CardContent** and **CardFooter**.
 - **Container** `{ direction?: "COL"|"ROW", full?, narrow?, noPadding? }` centered page section (90% wide; `narrow` = max 560px).
 - **Collapsable** `{ title }` accordion row (children mount on first open); wrap several in **CollapsableContainer**.
 
 ### Data display and feedback
-- **Table<T>** `{ columns, data, stripped?, dark?, clickable?, onRowClick? }`
-  column: `{ header?, accesor(row, index, arr), align?: "LEFT"|"CENTER"|"RIGHT", width?, bold?, hideInMobile? }`.
+- **Table<T>** `{ columns, data, stripped?, dark?, fixed?, clickable?, onRowClick?, rowProps?, rowClassName? }`
+  column: `{ header?: ReactNode, accesor(row, index, arr), align?: "LEFT"|"CENTER"|"RIGHT", width?, bold?, hideInMobile?, ellipsis?, headerClassName?, cellClassName? }`.
+  `fixed` = fixed table layout (use with `ellipsis` and header widths); `rowProps` adds attributes such as `data-testid` to a row.
   `dark` = navy header with rounded top corners. Clickable rows are keyboard accessible.
 - **Warning** `{ iconClassName? }` info banner (grey surface, info icon).
 - **Modal** `{ title, onClose?, className?, headerClassName? }` always open; mount to show, unmount to hide. Without `onClose` it cannot be dismissed by the user.
 
 ## Not in the design system (stay in the app)
-Domain components (Header, Footer, Layout, matches, rankings, share buttons), `Pagination` (depends on `next/link` and `window`), and the SVG icon set.
+Domain composition (which buttons the header shows, match cards, ranking rows, share buttons, i18n copy) and the SVG icon set. The app builds those from the components above; they contain no raw `<button>`, `<input>` or `<table>`.
+
+Server components cannot pass functions (like `Table` `accesor`) to DS components. Put such tables in a small `'use client'` component.
 
 ## Adding a component
 1. Create `src/components/<Name>.tsx` (`"use client"`, MUI + `tokens` only, accept `className`).
